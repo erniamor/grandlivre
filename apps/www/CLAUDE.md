@@ -60,6 +60,7 @@ Grand Livre's web app, for now: the header (language, appearance, account), sign
 ## Installable app (PWA)
 
 - The manifest is a server route (`routes/manifest[.]webmanifest.ts`, built by `webManifest(locale)`), linked with the page's language: it's fetched without cookies.
+- The installed app is a share target for CSV files (`share_target` in the manifest, Android only): `public/sw.js` answers the POST to `SHARE_TARGET_PATH` itself (the server never sees it), keeps the file in its own cache and opens `/import?shared=1`, where `useSharedStatement()` takes it once (`takeSharedStatement()`, `shared-statement.ts`) and reads it as a file chosen by hand. Keep the path, the form field and the cache's names in sync between `manifest.ts`, `shared-statement.ts` and `sw.js`.
 - `public/sw.js` is plain JavaScript, outside the build: it shows the notifications the API pushes (`push`, then `notificationclick` opens their page, of this site only), and only caches `/assets/*` (hashed, immutable) and the offline page, which the page itself stores (`registerServiceWorker()`, production builds only). Never cache pages or API responses: what's shown must be up to date.
 - `listenForInstallPrompt()` runs when the root route's module loads, since the browser's offer can come before hydration. `useInstall()` is "unknown" on the server and during hydration: install offers only render in the browser.
 - In the app installed on iOS (`useIsIosApp()`), sign-in sends a code instead of a link: the app doesn't share Safari's cookies.

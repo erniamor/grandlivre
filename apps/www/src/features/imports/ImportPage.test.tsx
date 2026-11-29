@@ -7,9 +7,10 @@ import type {
 } from "@repo/schemas";
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ImportPage } from "@/features/imports/ImportPage";
 import { statementPreview } from "@/features/imports/import-test-data";
+import { takeSharedStatement } from "@/features/imports/shared-statement";
 import { chooseTag } from "@/test/choose-tag";
 import { setTestLocale } from "@/test/locale";
 import {
@@ -21,6 +22,10 @@ import {
 import { renderWithRouter } from "@/test/render-with-router";
 
 vi.mock("@/lib/api", () => ({ getApi: vi.fn() }));
+// The file the service worker kept, from the browser's cache
+vi.mock("@/features/imports/shared-statement", () => ({
+	takeSharedStatement: vi.fn(async () => null),
+}));
 
 const NOW = "2026-11-16T12:00:00.000Z";
 const EVERYDAY = "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d";
@@ -100,9 +105,17 @@ interface SetUpOptions {
 	preview?: (request: ApiRequest) => ApiResponse;
 	history?: StatementImport[];
 	returnTo?: string;
+	shared?: boolean;
+	onSharedTaken?: () => void;
 }
 
-function setUp({ preview, history = [], returnTo }: SetUpOptions = {}) {
+function setUp({
+	preview,
+	history = [],
+	returnTo,
+	shared,
+	onSharedTaken,
+}: SetUpOptions = {}) {
 	const requests = mockApi((request) => {
 		const { method, path } = request;
 		if (path.endsWith("/accounts")) {
@@ -126,7 +139,12 @@ function setUp({ preview, history = [], returnTo }: SetUpOptions = {}) {
 		return undefined;
 	});
 	const { router } = renderWithRouter(
-		<ImportPage household={household} returnTo={returnTo} />,
+		<ImportPage
+			household={household}
+			returnTo={returnTo}
+			shared={shared}
+			onSharedTaken={onSharedTaken}
+		/>,
 	);
 	return { requests, router, user: userEvent.setup() };
 }
@@ -149,7 +167,47 @@ const jsonField = (request: ApiRequest | undefined, name: string): unknown =>
 		((request?.body as FormData | undefined)?.get(name) as string) ?? "null",
 	);
 
+afterEach(() => {
+	vi.mocked(takeSharedStatement).mockClear();
+});
+
 describe("ImportPage", () => {
+	it("reads at once a statement shared to the app", async () => {
+		vi.mocked(takeSharedStatement).mockResolvedValueOnce(file);
+		const onSharedTaken = vi.fn();
+		const { requests } = setUp({ shared: true, onSharedTaken });
+
+		expect(
+			await screen.findByRole("region", { name: "Caisse du Plateau ···456" }),
+		).toBeVisible();
+		expect(onSharedTaken).toHaveBeenCalledTimes(1);
+		expect(takeSharedStatement).toHaveBeenCalledTimes(1);
+		const [read] = sent(requests, "/imports/preview");
+		expect((read?.body as FormData | undefined)?.get("file")).toBeInstanceOf(
+			File,
+		);
+	});
+
+	it("says when the shared file didn't come through, the file still to choose", async () => {
+		vi.mocked(takeSharedStatement).mockResolvedValueOnce(null);
+		const { requests } = setUp({ shared: true });
+
+		expect(
+			await screen.findByText(
+				"The shared file didn't come through. Share it again, or choose it here.",
+			),
+		).toBeVisible();
+		expect(screen.getByLabelText("Choose a statement file")).toBeEnabled();
+		expect(sent(requests, "/imports/preview")).toEqual([]);
+	});
+
+	it("looks for no shared file when opened otherwise", async () => {
+		setUp();
+
+		await screen.findByLabelText("Choose a statement file");
+		expect(takeSharedStatement).not.toHaveBeenCalled();
+	});
+
 	it("reads a file, then imports it as reviewed", async () => {
 		const { requests, user } = setUp();
 

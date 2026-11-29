@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { accountsQueryOptions } from "@/features/accounts/accounts-query";
 import { ImportPage } from "@/features/imports/ImportPage";
@@ -9,6 +9,8 @@ import { redirectSearchSchema } from "@/lib/redirect";
 const importSearchSchema = redirectSearchSchema.extend({
 	/** The account the page was opened from. */
 	accountId: z.uuid().optional().catch(undefined),
+	/** Opened by sharing a statement to the installed app (public/sw.js). */
+	shared: z.literal(1).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/_authenticated/_household/import")({
@@ -26,13 +28,22 @@ export const Route = createFileRoute("/_authenticated/_household/import")({
 
 function ImportRoute() {
 	const { household } = Route.useRouteContext();
-	const { accountId, redirect } = Route.useSearch();
+	const { accountId, redirect, shared } = Route.useSearch();
+	const navigate = useNavigate({ from: Route.fullPath });
 
 	return (
 		<ImportPage
 			household={household}
 			fromAccountId={accountId}
 			returnTo={redirect}
+			shared={shared === 1}
+			// Taken: reloading the page won't look for it again
+			onSharedTaken={() =>
+				navigate({
+					search: (search) => ({ ...search, shared: undefined }),
+					replace: true,
+				})
+			}
 		/>
 	);
 }

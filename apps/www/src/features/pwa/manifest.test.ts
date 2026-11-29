@@ -18,6 +18,22 @@ describe("webManifest", () => {
 		]);
 	});
 
+	it("receives a statement shared from the phone, as a form the service worker reads", () => {
+		expect(webManifest("en").share_target).toEqual({
+			action: "/import/share",
+			method: "POST",
+			enctype: "multipart/form-data",
+			params: {
+				files: [
+					{
+						name: "statement",
+						accept: expect.arrayContaining(["text/csv", ".csv"]),
+					},
+				],
+			},
+		});
+	});
+
 	it("offers the icons installation needs, including a maskable one", () => {
 		const { icons } = webManifest("en");
 

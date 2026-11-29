@@ -70,6 +70,7 @@ export const helpSections: HelpSection[] = [
 			m.help_section_imports_p1,
 			m.help_section_imports_p2,
 			m.help_section_imports_p3,
+			m.help_section_imports_p4,
 		],
 	},
 	{

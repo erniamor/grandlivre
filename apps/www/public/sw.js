@@ -6,6 +6,13 @@ const ASSETS_CACHE = "grandlivre-assets";
 // Filled by the page itself (src/features/pwa/service-worker.ts)
 const OFFLINE_CACHE = "grandlivre-offline";
 const OFFLINE_PATH = "/offline";
+// A statement shared to the installed app (see the manifest's share_target),
+// kept until the import page takes it. Keep in sync with
+// src/features/pwa/manifest.ts and src/features/imports/shared-statement.ts
+const SHARE_TARGET_PATH = "/import/share";
+const SHARE_TARGET_FIELD = "statement";
+const SHARED_CACHE = "grandlivre-shared";
+const SHARED_FILE = "/import/shared-file";
 const MAX_ASSETS = 200;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -17,7 +24,14 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
 	const { request } = event;
 	const url = new URL(request.url);
-	if (request.method !== "GET" || url.origin !== self.location.origin) {
+	if (url.origin !== self.location.origin) {
+		return;
+	}
+	if (request.method === "POST" && url.pathname === SHARE_TARGET_PATH) {
+		event.respondWith(receiveShared(request));
+		return;
+	}
+	if (request.method !== "GET") {
 		return;
 	}
 	if (request.mode === "navigate") {
@@ -55,6 +69,34 @@ async function cacheFirst(request) {
 		await trim(cache);
 	}
 	return response;
+}
+
+/**
+ * Keeps the file shared to the app, its name with it, then opens the import
+ * page, which takes it. Nothing leaves the device: the file is read there,
+ * as one chosen by hand.
+ */
+async function receiveShared(request) {
+	const shared = await caches.open(SHARED_CACHE);
+	await shared.delete(SHARED_FILE);
+	try {
+		const form = await request.formData();
+		const file = form.get(SHARE_TARGET_FIELD);
+		if (file instanceof File) {
+			await shared.put(
+				SHARED_FILE,
+				new Response(file, {
+					headers: {
+						"Content-Type": file.type || "text/csv",
+						"X-File-Name": encodeURIComponent(file.name),
+					},
+				}),
+			);
+		}
+	} catch {
+		// The import page says the file couldn't be received
+	}
+	return Response.redirect("/import?shared=1", 303);
 }
 
 /** Drops the oldest files, left by previous builds. */

@@ -6,6 +6,7 @@ import { ImportResult } from "@/features/imports/ImportResult";
 import { fileErrorMessage } from "@/features/imports/import-errors";
 import { StatementFileField } from "@/features/imports/StatementFileField";
 import { StatementReview } from "@/features/imports/StatementReview";
+import { useSharedStatement } from "@/features/imports/use-shared-statement";
 import { useStatementImport } from "@/features/imports/use-statement-import";
 import { tagsQueryOptions } from "@/features/tags/tags-query";
 import { m } from "@/paraglide/messages";
@@ -16,17 +17,22 @@ interface ImportPageProps {
 	fromAccountId?: string;
 	/** Where to go on once imported: the first steps, say. */
 	returnTo?: string;
+	/** Opened by sharing a statement to the installed app: read it at once. */
+	shared?: boolean;
+	onSharedTaken?: () => void;
 }
 
 /**
  * Imports a bank statement: a file chosen, read and compared with the
- * household; the member reviews where each account goes and what each line
+ * household (or shared to the installed app from another app); the member reviews where each account goes and what each line
  * becomes; then the import, and what it did. Their recent imports below.
  */
 export function ImportPage({
 	household,
 	fromAccountId,
 	returnTo,
+	shared = false,
+	onSharedTaken = () => {},
 }: ImportPageProps) {
 	const { data: accounts } = useSuspenseQuery(
 		accountsQueryOptions(household.id),
@@ -37,6 +43,7 @@ export function ImportPage({
 		household.currency,
 		fromAccountId,
 	);
+	const sharedFile = useSharedStatement(shared, importer.choose, onSharedTaken);
 
 	return (
 		<section className="mx-auto grid max-w-3xl gap-8 px-4 py-12">
@@ -67,7 +74,9 @@ export function ImportPage({
 					error={
 						importer.readError
 							? fileErrorMessage(importer.readError)
-							: undefined
+							: sharedFile.missing
+								? m.import_shared_missing()
+								: undefined
 					}
 					onFile={importer.choose}
 				/>
