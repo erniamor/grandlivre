@@ -23,8 +23,9 @@ interface DashboardPageProps {
 
 /**
  * Home of a signed-in user: the starting point of their household's pages.
- * On a phone, one column in the order of the page's code: the quick entry
- * first, then the key figures, the charts, what waits, what happened, and
+ * Below a wide screen, one column in the order of the page's code: the quick
+ * entry first (not on a phone, where the tab bar's "+" already opens it),
+ * then the key figures, the charts, what waits, what happened, and
  * the blocks showing only when they have something. On a wide screen, the
  * key figures across, then a main column (the charts side by side, what
  * waits, what happened) beside a narrower one (the quick entry on top, then
@@ -47,11 +48,12 @@ export function DashboardPage({ me, household }: DashboardPageProps) {
 			<DemoBanner household={household} />
 			<GettingStartedCard household={household} />
 			{/* Placed explicitly on a wide screen: the quick entry, first in the
-			code for a phone, goes to the top of the side column; the last row
+			code for a tablet, goes to the top of the side column; the last row
 			takes what is left of the main column's height, so nothing opens a
 			gap under the quick entry */}
 			<div className="grid items-start gap-6 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr]">
-				<div className="lg:col-start-3 lg:row-start-2">
+				{/* Hidden on a phone: the tab bar's "+" opens it from any page */}
+				<div className="hidden md:block lg:col-start-3 lg:row-start-2">
 					<QuickEntry
 						householdId={household.id}
 						onDraft={(draft, photos) => openDraft(draft, { photos })}
