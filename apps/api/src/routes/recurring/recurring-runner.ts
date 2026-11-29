@@ -20,6 +20,8 @@ import {
 } from "@/db/schema";
 import { todayIn } from "@/lib/dates";
 import { publishHouseholdEvent } from "@/lib/events";
+import { recurringPendingMessage } from "@/routes/notifications/notification-messages";
+import { notifyUsers } from "@/routes/notifications/notifications.service";
 import { addDays, nextOccurrence } from "@/routes/recurring/schedule";
 import { shareRecorded } from "@/routes/sharing/transaction-sharing";
 import { insertLines } from "@/routes/transactions/transactions.service";
@@ -211,19 +213,66 @@ export async function runDueRecurrences(
 		.orderBy(asc(recurringTransactions.nextDate));
 
 	const summary = { recorded: 0, pending: 0 };
+	const setAside = new Map<string, number>();
 	for (const { id, timeZone } of due) {
 		const today = todayIn(timeZone, now);
 		try {
 			const done = await runRecurring(id, today);
 			summary.recorded += done.recorded;
 			summary.pending += done.pending;
+			if (done.pending > 0) {
+				setAside.set(id, done.pending);
+			}
 		} catch (error) {
 			console.error(
 				`[recurring] ${id} failed: ${error instanceof Error ? error.name : "unknown error"}`,
 			);
 		}
 	}
+	await notifyPending(setAside);
 	return summary;
+}
+
+/**
+ * Tells the holders of each account whose recurring days were set aside
+ * that they wait for them, once per run: what was set aside is already
+ * saved, so a failure is only logged.
+ */
+async function notifyPending(setAside: Map<string, number>): Promise<void> {
+	if (setAside.size === 0) {
+		return;
+	}
+	try {
+		const holders = await db
+			.select({
+				recurringId: recurringTransactions.id,
+				userId: ledgerAccountHolders.userId,
+			})
+			.from(recurringTransactions)
+			.innerJoin(
+				ledgerAccountHolders,
+				eq(ledgerAccountHolders.accountId, recurringTransactions.accountId),
+			)
+			.where(inArray(recurringTransactions.id, [...setAside.keys()]));
+		const countOf = new Map<string, number>();
+		for (const { recurringId, userId } of holders) {
+			countOf.set(
+				userId,
+				(countOf.get(userId) ?? 0) + (setAside.get(recurringId) ?? 0),
+			);
+		}
+		await notifyUsers(
+			[...countOf].map(([userId, count]) => ({
+				userId,
+				message: (locale) => recurringPendingMessage(locale, count),
+			})),
+			"recurring_pending",
+		);
+	} catch (error) {
+		console.error(
+			`[recurring] Notifying failed: ${error instanceof Error ? error.name : "unknown error"}`,
+		);
+	}
 }
 
 /**

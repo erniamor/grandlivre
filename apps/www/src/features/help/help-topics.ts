@@ -110,6 +110,12 @@ export const helpTopics = {
 		m.help_sharing_split_text,
 		"sharing",
 	),
+	notifications: topic(
+		m.help_notifications_label,
+		m.help_notifications_title,
+		m.help_notifications_text,
+		"app",
+	),
 } satisfies Record<string, HelpTopic>;
 
 export type HelpTopicKey = keyof typeof helpTopics;

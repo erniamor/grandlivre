@@ -25,11 +25,13 @@
 		"drizzle-orm": "^0.45.4",
 		"hono": "^4.13.17",
 		"postgres": "^3.4.9",
+		"web-push": "^4.0.0",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@repo/config-ts": "workspace:*",
 		"@types/node": "^24.19.2",
+		"@types/web-push": "^3.6.4",
 		"drizzle-kit": "^0.31.11",
 		"tsdown": "^0.23.7",
 		"tsx": "^4.23.15",

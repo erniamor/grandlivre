@@ -8,12 +8,18 @@ import { renderWithRouter } from "@/test/render-with-router";
 
 vi.mock("@/lib/api", () => ({ getApi: vi.fn() }));
 
+const noNotifications = {
+	status: 200,
+	body: { publicKey: null, preferences: { recurring_pending: true } },
+};
+
 describe("ProfilePage", () => {
 	it("shows the email and changes the name", async () => {
-		const requests = mockApi(({ body }) => ({
-			status: 200,
-			body: { ...aliceProfile, ...(body as object) },
-		}));
+		const requests = mockApi(({ path, body }) =>
+			path === "/notifications"
+				? noNotifications
+				: { status: 200, body: { ...aliceProfile, ...(body as object) } },
+		);
 		const user = userEvent.setup();
 		renderWithRouter(
 			<>
@@ -30,13 +36,17 @@ describe("ProfilePage", () => {
 		await user.click(screen.getByRole("button", { name: "Save" }));
 
 		expect(await screen.findByText("Your name was saved.")).toBeVisible();
-		expect(requests).toEqual([
+		expect(requests.filter(({ path }) => path === "/me")).toEqual([
 			{ method: "PATCH", path: "/me", body: { name: "Alice Martin" } },
 		]);
 	});
 
 	it("refuses an empty name", async () => {
-		const requests = mockApi(() => ({ status: 200, body: aliceProfile }));
+		const requests = mockApi(({ path }) =>
+			path === "/notifications"
+				? noNotifications
+				: { status: 200, body: aliceProfile },
+		);
 		const user = userEvent.setup();
 		renderWithRouter(<ProfilePage me={aliceProfile} />);
 
@@ -44,6 +54,6 @@ describe("ProfilePage", () => {
 		await user.click(screen.getByRole("button", { name: "Save" }));
 
 		expect(await screen.findByText("Enter your name.")).toBeVisible();
-		expect(requests).toEqual([]);
+		expect(requests.filter(({ path }) => path === "/me")).toEqual([]);
 	});
 });

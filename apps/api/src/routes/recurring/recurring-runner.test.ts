@@ -15,7 +15,8 @@ import { householdApi } from "@test/helpers/transactions";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/db/client";
-import { recurringOccurrences } from "@/db/schema";
+import { pushSubscriptions, recurringOccurrences } from "@/db/schema";
+import { pusher } from "@/lib/push";
 import { runDueRecurrences } from "@/routes/recurring/recurring-runner";
 
 /** Midnight passed in Montreal (UTC-5 in winter) on `day`, plus `hours`. */
@@ -170,6 +171,41 @@ describe("runDueRecurrences", () => {
 			{ date: "2026-11-20", recurring: { id: bill.id } },
 			{ date: "2026-12-20", recurring: { id: bill.id } },
 		]);
+	});
+
+	it("notifies the account's holders of what waits for them, once per run", async () => {
+		const { alice, bob, recurring } = await setUp();
+		await db.insert(pushSubscriptions).values(
+			[alice, bob].map((user, index) => ({
+				userId: user.id,
+				endpoint: `https://push.example.com/${index}`,
+				p256dh: "p256dh",
+				auth: "auth",
+				locale: "en" as const,
+			})),
+		);
+		pusher.publicKey = "public";
+		const send = vi.spyOn(pusher, "send").mockResolvedValue("sent");
+		try {
+			await recurring({ mode: "confirm" });
+			await recurring({ mode: "confirm", startDate: "2026-12-01" });
+			await recurring();
+
+			await runDueRecurrences(montreal("2026-12-21"));
+			await runDueRecurrences(montreal("2026-12-21"));
+		} finally {
+			pusher.publicKey = null;
+		}
+
+		// Alice holds the account; Bob, who doesn't, hears nothing
+		expect(send).toHaveBeenCalledTimes(1);
+		expect(send).toHaveBeenCalledWith(
+			expect.objectContaining({ endpoint: "https://push.example.com/0" }),
+			expect.objectContaining({
+				body: "3 recurring transactions are waiting for you to confirm them.",
+				url: "/recurring",
+			}),
+		);
 	});
 
 	it("sets aside an automatic one its account can't take, for a member to decide", async () => {

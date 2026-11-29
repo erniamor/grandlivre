@@ -7,6 +7,7 @@ export * from "./event.schema";
 export * from "./getting-started.schema";
 export * from "./household.schema";
 export * from "./import.schema";
+export * from "./notification.schema";
 export * from "./profile.schema";
 export * from "./receipt.schema";
 export * from "./recurring.schema";

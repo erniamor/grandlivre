@@ -3,6 +3,7 @@ import { toast } from "@repo/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { meQueryKey } from "@/features/auth/me-query";
+import { NotificationsSection } from "@/features/notifications/NotificationsSection";
 import { NameForm } from "@/features/profile/NameForm";
 import { m } from "@/paraglide/messages";
 
@@ -10,7 +11,7 @@ interface ProfilePageProps {
 	me: Profile;
 }
 
-/** The signed-in user's profile: their email, and their name to change. */
+/** The signed-in user's profile: their email, their name to change, their notifications. */
 export function ProfilePage({ me }: ProfilePageProps) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
@@ -37,6 +38,7 @@ export function ProfilePage({ me }: ProfilePageProps) {
 					await router.invalidate();
 				}}
 			/>
+			<NotificationsSection />
 		</section>
 	);
 }

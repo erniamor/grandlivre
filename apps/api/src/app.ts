@@ -12,6 +12,7 @@ import { healthRoutes } from "@/routes/health/health.routes";
 import { householdRoutes } from "@/routes/households/households.routes";
 import { invitationRoutes } from "@/routes/invitations/invitations.routes";
 import { meRoutes } from "@/routes/me/me.routes";
+import { notificationRoutes } from "@/routes/notifications/notifications.routes";
 
 const MAX_BODY_SIZE = 1024 * 1024;
 
@@ -32,7 +33,8 @@ const v1 = new Hono()
 	.route("/health", healthRoutes)
 	.route("/households", householdRoutes)
 	.route("/invitations", invitationRoutes)
-	.route("/me", meRoutes);
+	.route("/me", meRoutes)
+	.route("/notifications", notificationRoutes);
 
 export const app = new Hono();
 

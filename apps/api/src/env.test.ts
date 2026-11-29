@@ -72,6 +72,35 @@ describe("parseEnv", () => {
 		).toThrow(/at least 32 characters/);
 	});
 
+	it("accepts the VAPID keys set together, with a subject", () => {
+		expect(
+			parseEnv({
+				...validSource,
+				VAPID_PUBLIC_KEY: "public",
+				VAPID_PRIVATE_KEY: "private",
+			}),
+		).toMatchObject({
+			VAPID_PUBLIC_KEY: "public",
+			VAPID_PRIVATE_KEY: "private",
+		});
+		expect(() =>
+			parseEnv({ ...validSource, VAPID_PUBLIC_KEY: "public" }),
+		).toThrow(/VAPID_PRIVATE_KEY/);
+	});
+
+	it("requires a VAPID subject when APP_URL isn't https", () => {
+		const keys = { VAPID_PUBLIC_KEY: "public", VAPID_PRIVATE_KEY: "private" };
+		const local = { ...validSource, ...keys, APP_URL: "http://localhost:3000" };
+
+		expect(() => parseEnv(local)).toThrow(/VAPID_SUBJECT/);
+		expect(
+			parseEnv({ ...local, VAPID_SUBJECT: "mailto:admin@example.com" }),
+		).toMatchObject({ VAPID_SUBJECT: "mailto:admin@example.com" });
+		expect(() =>
+			parseEnv({ ...local, VAPID_SUBJECT: "http://localhost" }),
+		).toThrow(/VAPID_SUBJECT/);
+	});
+
 	it("accepts Google credentials set together", () => {
 		expect(
 			parseEnv({

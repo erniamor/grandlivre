@@ -7,6 +7,7 @@ import { type ApiClientConfig, createApiClient } from "./http/client";
 import { createImportsResource } from "./imports/imports.resource";
 import { createInvitationsResource } from "./invitations/invitations.resource";
 import { createMeResource } from "./me/me.resource";
+import { createNotificationsResource } from "./notifications/notifications.resource";
 import { createRecurringResource } from "./recurring/recurring.resource";
 import { createReportsResource } from "./reports/reports.resource";
 import { createSharingResource } from "./sharing/sharing.resource";
@@ -36,6 +37,7 @@ export type { ApiClientConfig } from "./http/client";
 export type { ImportsResource } from "./imports/imports.resource";
 export type { InvitationsResource } from "./invitations/invitations.resource";
 export type { MeResource } from "./me/me.resource";
+export type { NotificationsResource } from "./notifications/notifications.resource";
 export type { RecurringResource } from "./recurring/recurring.resource";
 export type {
 	ReportPeriod,
@@ -61,6 +63,7 @@ export function createApi(config: ApiClientConfig) {
 		imports: createImportsResource(client),
 		invitations: createInvitationsResource(client),
 		me: createMeResource(client),
+		notifications: createNotificationsResource(client),
 		recurring: createRecurringResource(client),
 		reports: createReportsResource(client),
 		sharing: createSharingResource(client),

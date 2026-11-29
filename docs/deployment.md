@@ -55,6 +55,8 @@ Variables:
 | `EMAIL_FROM` | `Grand Livre <grandlivre@mail.romain.re>`, on the domain verified in Resend |
 | `ANTHROPIC_API_KEY` | A key of its own for production, in a Claude Console workspace with a monthly spend limit: notes, receipts and tag suggestions. Without it, the assistant answers that it is unavailable |
 | `MISTRAL_API_KEY` | A key of its own for production, with a spending limit: the notes dictated through the microphone. Without it, dictating is unavailable |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | The keys the notifications are signed with, generated once for production (`pnpm --filter api exec web-push generate-vapid-keys`), never the development ones. Keep them: new keys cut off every device already subscribed, each member would turn notifications on again. Without them, notifications are unavailable |
+| `VAPID_SUBJECT` | Not set: `APP_URL`, the address push services can reach about the notifications |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Not set for now: sign-in by email only. To add Google later: an OAuth client in Google Cloud Console, with the redirect URI `https://api.grandlivre.romain.re/v1/auth/callback/google` |
 | `RECURRING_RUN_EVERY_SECONDS` | Not set: every 15 minutes by default |
 
@@ -163,6 +165,7 @@ On a computer and on a phone (Android, in Brave), at `https://grandlivre.romain.
 - **Import:** a full Desjardins CSV (accounts, then cards): the summary, the tabs, the filters and the bar at the bottom, on the phone too, with hundreds of lines; the balances against the bank's; undo it.
 - **Recurring transactions and tags:** the suggestions from the history, and the tags suggested when sorting by payee.
 - **Reports, budgets, help:** each page opens; the help's FAQ searches.
+- **Notifications:** turn them on from the profile, on the computer and in the app installed on the phone; a recurring transaction to confirm whose day comes notifies both, and opens the recurring transactions; turned off, nothing comes.
 
 ## Resetting the database
 

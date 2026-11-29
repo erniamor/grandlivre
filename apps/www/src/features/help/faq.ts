@@ -27,6 +27,7 @@ export const faq: FaqItem[] = [
 	{ question: m.faq_private_q, answer: m.faq_private_a },
 	{ question: m.faq_demo_q, answer: m.faq_demo_a },
 	{ question: m.faq_language_q, answer: m.faq_language_a },
+	{ question: m.faq_notifications_q, answer: m.faq_notifications_a },
 ];
 
 /**

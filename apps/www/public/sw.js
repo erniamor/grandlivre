@@ -1,6 +1,6 @@
 // Grand Livre's service worker. It makes the app installable, keeps the build's
-// files (hashed names, never changed) for faster loads, and shows the offline
-// page when a page can't load. Pages and data (the API) are never cached:
+// files (hashed names, never changed) for faster loads, shows the offline
+// page when a page can't load, and shows the notifications the API sends. Pages and data (the API) are never cached:
 // what's shown is always up to date.
 const ASSETS_CACHE = "grandlivre-assets";
 // Filled by the page itself (src/features/pwa/service-worker.ts)
@@ -63,4 +63,61 @@ async function trim(cache) {
 	for (const key of keys.slice(0, Math.max(0, keys.length - MAX_ASSETS))) {
 		await cache.delete(key);
 	}
+}
+
+// A notification sent by the API (see apps/api/src/lib/push.ts): its title,
+// text, the page it opens and its tag, a newer one replacing the older
+self.addEventListener("push", (event) => {
+	const message = readMessage(event);
+	if (!message) {
+		return;
+	}
+	event.waitUntil(
+		self.registration.showNotification(message.title, {
+			body: message.body,
+			tag: message.tag,
+			icon: "/icon-192.png",
+			data: { url: message.url },
+		}),
+	);
+});
+
+function readMessage(event) {
+	try {
+		const message = event.data?.json();
+		return typeof message?.title === "string" ? message : null;
+	} catch {
+		return null;
+	}
+}
+
+// Opens the notification's page in the app's window already open, or in a
+// new one; only a page of the app
+self.addEventListener("notificationclick", (event) => {
+	event.notification.close();
+	const path = event.notification.data?.url;
+	const asked = new URL(
+		typeof path === "string" ? path : "/",
+		self.location.origin,
+	);
+	const url =
+		asked.origin === self.location.origin
+			? asked
+			: new URL("/", self.location.origin);
+	event.waitUntil(openPage(url));
+});
+
+async function openPage(url) {
+	const windows = await self.clients.matchAll({
+		type: "window",
+		includeUncontrolled: true,
+	});
+	const open = windows.find(
+		(client) => new URL(client.url).origin === self.location.origin,
+	);
+	if (open) {
+		await open.focus();
+		return open.navigate(url.href);
+	}
+	return self.clients.openWindow(url.href);
 }

@@ -32,6 +32,20 @@ const envSchema = z
 			.int()
 			.min(5)
 			.default(15 * 60),
+		// Web Push: the keys the notifications are signed with (VAPID), both or
+		// none, generated once with `npx web-push generate-vapid-keys`. Without
+		// them, members can't turn notifications on
+		VAPID_PUBLIC_KEY: z.string().min(1).optional(),
+		VAPID_PRIVATE_KEY: z.string().min(1).optional(),
+		// Who push services contact about the notifications: a mailto: or an
+		// https: address; APP_URL when unset (it must then be https:)
+		VAPID_SUBJECT: z
+			.string()
+			.regex(
+				/^(mailto:|https:\/\/)/,
+				"VAPID_SUBJECT must be a mailto: or https: URL",
+			)
+			.optional(),
 		// Resend: sends the emails; required in production, optional elsewhere
 		// (without it, emails are printed to the console)
 		RESEND_API_KEY: z.string().startsWith("re_").optional(),
@@ -72,6 +86,26 @@ const envSchema = z
 		{
 			message: "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET must be set together",
 			path: ["GOOGLE_CLIENT_SECRET"],
+		},
+	)
+	.refine(
+		(env) =>
+			(env.VAPID_PUBLIC_KEY === undefined) ===
+			(env.VAPID_PRIVATE_KEY === undefined),
+		{
+			message: "VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be set together",
+			path: ["VAPID_PRIVATE_KEY"],
+		},
+	)
+	// Push services only accept a mailto: or https: subject
+	.refine(
+		(env) =>
+			env.VAPID_PUBLIC_KEY === undefined ||
+			env.VAPID_SUBJECT !== undefined ||
+			env.APP_URL.startsWith("https://"),
+		{
+			message: "VAPID_SUBJECT is required when APP_URL is not https:",
+			path: ["VAPID_SUBJECT"],
 		},
 	)
 	.refine(
