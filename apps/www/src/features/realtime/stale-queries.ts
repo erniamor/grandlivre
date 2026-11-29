@@ -6,7 +6,10 @@ import { gettingStartedQueryKey } from "@/features/getting-started/getting-start
 import { householdInvitationsQueryKey } from "@/features/households/household-invitations-query";
 import { householdMembersQueryKey } from "@/features/households/household-members-query";
 import { householdsQueryKey } from "@/features/households/households-query";
-import { importsQueryKey } from "@/features/imports/imports-query";
+import {
+	importsQueryKey,
+	statementRemindersQueryKey,
+} from "@/features/imports/imports-query";
 import {
 	recurringQueryKey,
 	suggestionsQueryKey,
@@ -66,7 +69,11 @@ function staleOfTopic(
 		case "invitations":
 			return [{ queryKey: householdInvitationsQueryKey(householdId) }];
 		case "accounts":
-			return [{ queryKey: accountsQueryKey(householdId) }];
+			return [
+				{ queryKey: accountsQueryKey(householdId) },
+				// An import moves its accounts' last import: the reminders follow
+				{ queryKey: statementRemindersQueryKey(householdId) },
+			];
 		case "tags":
 			// A tag deleted takes its budgets with it
 			return [

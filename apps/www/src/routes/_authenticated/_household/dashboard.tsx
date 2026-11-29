@@ -6,6 +6,7 @@ import {
 import { budgetsQueryOptions } from "@/features/budgets/budgets-query";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { monthToDate } from "@/features/dashboard/key-figures";
+import { statementRemindersQueryOptions } from "@/features/imports/imports-query";
 import {
 	pendingQueryOptions,
 	upcomingQueryOptions,
@@ -47,6 +48,7 @@ export const Route = createFileRoute("/_authenticated/_household/dashboard")({
 			queryClient.ensureQueryData(accountsQueryOptions(household.id)),
 			queryClient.ensureQueryData(tagsQueryOptions(household.id)),
 			queryClient.ensureQueryData(pendingQueryOptions(household.id)),
+			queryClient.ensureQueryData(statementRemindersQueryOptions(household.id)),
 			queryClient.ensureQueryData(upcomingQueryOptions(household.id)),
 			household.expenseSharing
 				? queryClient.ensureQueryData(sharingOverviewQueryOptions(household.id))

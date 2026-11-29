@@ -323,3 +323,21 @@ export const statementImportSchema = z.object({
 });
 
 export type StatementImport = z.infer<typeof statementImportSchema>;
+
+/**
+ * The member's accounts whose statement is still to import this month: from
+ * the 5th, an account already imported once, not archived, that no import
+ * touched since the 1st, in the household's time zone.
+ */
+export const statementReminderSchema = z.object({
+	accounts: z.array(
+		z.object({
+			id: z.uuid(),
+			name: z.string(),
+			/** The day of its last import. */
+			lastImportedOn: calendarDateSchema,
+		}),
+	),
+});
+
+export type StatementReminder = z.infer<typeof statementReminderSchema>;

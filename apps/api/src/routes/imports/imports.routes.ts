@@ -17,6 +17,7 @@ import {
 	statementImportFormSchema,
 } from "@/routes/imports/imports.schemas";
 import { previewStatement } from "@/routes/imports/imports.service";
+import { statementReminders } from "@/routes/imports/statement-reminders";
 
 type Env = { Variables: HouseholdVariables };
 
@@ -37,6 +38,8 @@ const fileLimit = bodyLimit({
  * `/households/:householdId/imports`, behind `requireHouseholdMember`.
  */
 export const importRoutes = new Hono<Env>()
+	// The member's accounts whose statement is still to import this month
+	.get("/reminders", async (c) => c.json(await statementReminders(viewerOf(c))))
 	// A statement read and compared with the household: nothing is saved,
 	// the file least of all
 	.post(

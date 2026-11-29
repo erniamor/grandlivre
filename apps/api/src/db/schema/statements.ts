@@ -5,6 +5,7 @@ import {
 	jsonb,
 	pgTable,
 	text,
+	timestamp,
 	unique,
 	uuid,
 } from "drizzle-orm/pg-core";
@@ -29,6 +30,9 @@ export const statementAccounts = pgTable(
 		numberHash: text().notNull(),
 		bankName: text().notNull(),
 		numberEnd: text().notNull(),
+		// When a statement of it was last imported, new lines or not: its
+		// holders are reminded to import the next month's
+		lastImportedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 		createdAt: createdAt(),
 	},
 	(table) => [

@@ -4,10 +4,12 @@ import {
 	type StatementImport,
 	type StatementImportPlan,
 	type StatementPreview,
+	type StatementReminder,
 	type StatementTargets,
 	statementImportPlanSchema,
 	statementImportSchema,
 	statementPreviewSchema,
+	statementReminderSchema,
 	statementTargetsSchema,
 } from "@repo/schemas";
 import {
@@ -98,6 +100,18 @@ export function createImportsResource(client: ApiClient) {
 					plan: parseInput(statementImportPlanSchema, plan),
 				}),
 				response: statementImportSchema,
+			});
+		},
+
+		/** The member's accounts whose statement is still to import this month. */
+		async reminders(
+			householdId: string,
+			options: { signal?: AbortSignal } = {},
+		): Promise<StatementReminder> {
+			return client.request({
+				path: `${importsPath(householdId)}/reminders`,
+				response: statementReminderSchema,
+				signal: options.signal,
 			});
 		},
 

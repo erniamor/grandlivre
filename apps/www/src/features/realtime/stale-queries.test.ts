@@ -25,6 +25,7 @@ const cached = [
 	["households", HOME, "recurring", "suggestions"],
 	["households", HOME, "budgets", "month", "2026-11"],
 	["households", HOME, "sharing", "overview"],
+	["households", HOME, "imports", "reminders"],
 	["households", "elsewhere", "transactions", "list", { page: 1 }],
 	["me"],
 	["invitations", "received"],
@@ -60,6 +61,7 @@ describe("staleQueries", () => {
 			[
 				["households", HOME, "accounts", "list"],
 				["households", HOME, "accounts", "summary"],
+				["households", HOME, "imports", "reminders"],
 			],
 		],
 		[
@@ -79,6 +81,7 @@ describe("staleQueries", () => {
 				["households", HOME, "recurring", "suggestions"],
 				["households", HOME, "budgets", "month", "2026-11"],
 				["households", HOME, "sharing", "overview"],
+				["households", HOME, "imports", "reminders"],
 			],
 		],
 		[
@@ -121,6 +124,7 @@ describe("allHouseholdQueries", () => {
 			["households", HOME, "recurring", "suggestions"],
 			["households", HOME, "budgets", "month", "2026-11"],
 			["households", HOME, "sharing", "overview"],
+			["households", HOME, "imports", "reminders"],
 		]);
 	});
 });

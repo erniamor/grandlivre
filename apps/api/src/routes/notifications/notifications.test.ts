@@ -51,7 +51,7 @@ describe("GET /v1/notifications", () => {
 		expect(response.status).toBe(200);
 		expect(await response.json()).toEqual({
 			publicKey: PUBLIC_KEY,
-			preferences: { recurring_pending: true },
+			preferences: { recurring_pending: true, statement_reminder: true },
 		});
 	});
 

@@ -10,7 +10,10 @@ vi.mock("@/lib/api", () => ({ getApi: vi.fn() }));
 
 const noNotifications = {
 	status: 200,
-	body: { publicKey: null, preferences: { recurring_pending: true } },
+	body: {
+		publicKey: null,
+		preferences: { recurring_pending: true, statement_reminder: true },
+	},
 };
 
 describe("ProfilePage", () => {

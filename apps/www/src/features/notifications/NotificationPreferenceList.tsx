@@ -14,10 +14,12 @@ interface NotificationPreferenceListProps {
 
 const kindLabels: Record<NotificationKind, () => string> = {
 	recurring_pending: m.notification_kind_recurring_pending,
+	statement_reminder: m.notification_kind_statement_reminder,
 };
 
 const kindHints: Record<NotificationKind, () => string> = {
 	recurring_pending: m.notification_kind_recurring_pending_hint,
+	statement_reminder: m.notification_kind_statement_reminder_hint,
 };
 
 /** What the member wants to be notified of, on every device. */

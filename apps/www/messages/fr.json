@@ -73,6 +73,8 @@
 	"notifications_kinds_hint": "Ces choix valent pour tous vos appareils.",
 	"notification_kind_recurring_pending": "Les transactions récurrentes à confirmer",
 	"notification_kind_recurring_pending_hint": "Quand un jour d'une transaction récurrente d'un compte dont vous êtes titulaire attend votre confirmation.",
+	"notification_kind_statement_reminder": "Les relevés à importer",
+	"notification_kind_statement_reminder_hint": "Une fois par mois, à partir du 5, quand le relevé du mois dernier d'un compte dont vous êtes titulaire n'est pas encore importé.",
 	"toast_profile_saved": "Votre nom a été enregistré.",
 	"theme_label": "Thème",
 	"theme_ledger": "Registre",
@@ -968,7 +970,7 @@
 	"help_section_app_title": "L'app sur votre téléphone",
 	"help_section_app_p1": "Installez Grand Livre depuis votre navigateur (« Ajouter à l'écran d'accueil », ou « Installer l'application » dans le menu du compte) : elle s'ouvre comme une app. Ce que changent les autres membres s'affiche aussitôt, sans recharger.",
 	"help_section_app_p2": "Pour montrer l'app à quelqu'un sans montrer vos chiffres, activez le mode privé avec l'œil en haut : les montants, les graphiques, les bénéficiaires, les notes, les libellés bancaires et les numéros de compte sont floutés, jusqu'à ce que vous le désactiviez. Chaque appareil retient le sien ; les formulaires ne sont pas floutés.",
-	"help_section_app_p3": "Activez les notifications dans votre profil, sur chaque appareil où vous les voulez : Grand Livre vous prévient alors quand une transaction récurrente attend votre confirmation. Elles n'affichent jamais de montant ni de bénéficiaire. Sur un iPhone ou un iPad, seule l'application installée sur l'écran d'accueil les reçoit.",
+	"help_section_app_p3": "Activez les notifications dans votre profil, sur chaque appareil où vous les voulez : Grand Livre vous prévient alors quand une transaction récurrente attend votre confirmation et, une fois par mois à partir du 5, quand le relevé du mois dernier d'un compte dont vous êtes titulaire n'est pas encore importé. Elles n'affichent jamais de montant ni de bénéficiaire. Sur un iPhone ou un iPad, seule l'application installée sur l'écran d'accueil les reçoit.",
 	"faq_visibility_q": "Les autres membres voient-ils toutes mes transactions ?",
 	"faq_visibility_a": "Seulement si votre compte montre son détail. Réglez sa visibilité sur le solde seulement : ils voient son solde, ses transactions restent les vôtres. Ses montants comptent toujours dans les totaux du foyer.",
 	"faq_cash_q": "J'ai retiré de l'argent : est-ce une dépense ?",
@@ -1019,5 +1021,10 @@
 	"help_quick_entry_text": "Tapez une note, ou dictez-la au micro : votre voix est transcrite par Mistral, puis effacée (une minute au plus), et vous relisez le texte avant de l'envoyer. L'assistant prépare la transaction ; vous la vérifiez avant qu'elle soit enregistrée.",
 	"help_receipt_scan_label": "Comment marche le scan d'un ticket ?",
 	"help_receipt_scan_title": "Scanner un ticket",
-	"help_receipt_scan_text": "Prenez un ticket en photo, ou choisissez-en une. Avant l'envoi, vous pouvez la tourner, la recadrer et masquer ce qui ne doit pas quitter votre appareil. L'assistant prépare la dépense, étiquette par étiquette ; la photo n'est jamais conservée."
+	"help_receipt_scan_text": "Prenez un ticket en photo, ou choisissez-en une. Avant l'envoi, vous pouvez la tourner, la recadrer et masquer ce qui ne doit pas quitter votre appareil. L'assistant prépare la dépense, étiquette par étiquette ; la photo n'est jamais conservée.",
+	"statement_reminder_title": "Relevés à importer",
+	"statement_reminder_text": "Le relevé du mois dernier de ces comptes n'est pas encore importé.",
+	"statement_reminder_last": "Dernier import : {day}",
+	"statement_reminder_import": "Importer",
+	"statement_reminder_import_label": "Importer le relevé de « {name} »"
 }

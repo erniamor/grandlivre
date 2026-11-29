@@ -12,3 +12,15 @@ export function importsQueryOptions(householdId: string) {
 			getApi().imports.list(householdId, { pageSize: 10, signal }),
 	});
 }
+
+export const statementRemindersQueryKey = (householdId: string) =>
+	[...importsQueryKey(householdId), "reminders"] as const;
+
+/** The member's accounts whose statement is still to import this month. */
+export function statementRemindersQueryOptions(householdId: string) {
+	return queryOptions({
+		queryKey: statementRemindersQueryKey(householdId),
+		queryFn: ({ signal }) =>
+			getApi().imports.reminders(householdId, { signal }),
+	});
+}

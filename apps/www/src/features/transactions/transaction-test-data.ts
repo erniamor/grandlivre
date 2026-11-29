@@ -205,6 +205,10 @@ export function respondWith(
 		) {
 			return page([]);
 		}
+		// Every statement imported this month
+		if (request.path === `${base}/imports/reminders`) {
+			return { status: 200, body: { accounts: [] } };
+		}
 		return undefined;
 	};
 }

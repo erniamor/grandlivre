@@ -6,6 +6,7 @@ export { householdMembers } from "@/db/schema/household-members";
 export { households } from "@/db/schema/households";
 export { ledgerAccountHolders } from "@/db/schema/ledger-account-holders";
 export { ledgerAccounts } from "@/db/schema/ledger-accounts";
+export { notificationLog } from "@/db/schema/notification-log";
 export { notificationPreferences } from "@/db/schema/notification-preferences";
 export { pushSubscriptions } from "@/db/schema/push-subscriptions";
 export { recurringDismissals } from "@/db/schema/recurring-dismissals";

@@ -241,8 +241,10 @@ export async function importStatement(
 		if (statementRows.length > 0) {
 			await publishHouseholdEvent(tx, householdId, "transactions");
 		}
+		// The accounts' last import moved too: the reminders to import follow
 		if (
 			openings.length > 0 ||
+			destinations.length > 0 ||
 			plan.accounts.some((account) => "create" in account.target)
 		) {
 			await publishHouseholdEvent(tx, householdId, "accounts");
@@ -714,6 +716,8 @@ async function rememberAccounts(
 					accountId,
 					bankName: statementAccount.bankName,
 					numberEnd: statementAccount.numberEnd,
+					// Its statement was imported, even with nothing new in it
+					lastImportedAt: new Date(),
 				},
 			});
 	}

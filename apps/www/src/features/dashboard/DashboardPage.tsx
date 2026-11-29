@@ -5,6 +5,7 @@ import { KeyFigures } from "@/features/dashboard/KeyFigures";
 import { MonthlyExpensesCard } from "@/features/dashboard/MonthlyExpensesCard";
 import { GettingStartedCard } from "@/features/getting-started/GettingStartedCard";
 import { DemoBanner } from "@/features/households/DemoBanner";
+import { StatementReminderCard } from "@/features/imports/StatementReminderCard";
 import { InstallCard } from "@/features/pwa/InstallCard";
 import { PendingRecurring } from "@/features/recurring/PendingRecurring";
 import { UpcomingRecurring } from "@/features/recurring/UpcomingRecurring";
@@ -27,7 +28,7 @@ interface DashboardPageProps {
  * the blocks showing only when they have something. On a wide screen, the
  * key figures across, then a main column (the charts side by side, what
  * waits, what happened) beside a narrower one (the quick entry on top, then
- * sharing, budgets, what comes).
+ * sharing, the statements to import, budgets, what comes).
  */
 export function DashboardPage({ me, household }: DashboardPageProps) {
 	const openDraft = useOpenDraft();
@@ -72,6 +73,7 @@ export function DashboardPage({ me, household }: DashboardPageProps) {
 					{household.expenseSharing && (
 						<SharingSummary household={household} meId={me.id} />
 					)}
+					<StatementReminderCard household={household} />
 					<BudgetsOverview
 						household={household}
 						month={todayIn(household.timeZone).slice(0, 7)}

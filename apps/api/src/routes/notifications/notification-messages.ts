@@ -31,3 +31,31 @@ export function recurringPendingMessage(
 		tag: "recurring_pending",
 	};
 }
+
+const statementReminder: Record<Locale, (accounts: string) => string> = {
+	en: (accounts) => `Last month's statements are still to import: ${accounts}.`,
+	fr: (accounts) =>
+		`Les relevés du mois dernier sont encore à importer : ${accounts}.`,
+	es: (accounts) =>
+		`Los extractos del mes pasado aún están por importar: ${accounts}.`,
+};
+
+/**
+ * The member's accounts whose statement is still to import, by name: an
+ * account's name isn't sensitive, its figures are.
+ */
+export function statementReminderMessage(
+	locale: Locale,
+	accountNames: string[],
+): PushMessage {
+	const names = new Intl.ListFormat(locale, {
+		style: "long",
+		type: "conjunction",
+	}).format(accountNames);
+	return {
+		title: "Grand Livre",
+		body: statementReminder[locale](names),
+		url: "/import",
+		tag: "statement_reminder",
+	};
+}

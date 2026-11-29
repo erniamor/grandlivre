@@ -165,7 +165,7 @@ On a computer and on a phone (Android, in Brave), at `https://grandlivre.romain.
 - **Import:** a full Desjardins CSV (accounts, then cards): the summary, the tabs, the filters and the bar at the bottom, on the phone too, with hundreds of lines; the balances against the bank's; undo it.
 - **Recurring transactions and tags:** the suggestions from the history, and the tags suggested when sorting by payee.
 - **Reports, budgets, help:** each page opens; the help's FAQ searches.
-- **Notifications:** turn them on from the profile, on the computer and in the app installed on the phone; a recurring transaction to confirm whose day comes notifies both, and opens the recurring transactions; turned off, nothing comes.
+- **Notifications:** turn them on from the profile, on the computer and in the app installed on the phone; a recurring transaction to confirm whose day comes notifies both, and opens the recurring transactions; turned off, nothing comes. From the 5th of a month, an account imported before the 1st shows on the dashboard's "Statements to import" and notifies its holders once.
 
 ## Resetting the database
 

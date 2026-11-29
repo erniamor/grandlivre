@@ -166,6 +166,25 @@ describe("imports", () => {
 		});
 	});
 
+	it("gets the accounts whose statement is still to import", async () => {
+		const reminder = {
+			accounts: [
+				{
+					id: "5f1b7c2e-8d4a-4e6b-9c3f-1a2b3c4d5e6f",
+					name: "Everyday",
+					lastImportedOn: "2026-11-03",
+				},
+			],
+		};
+		const { api, requests } = fakeApi(200, reminder);
+
+		expect(await api.imports.reminders("h1")).toEqual(reminder);
+		expect(requests[0]).toMatchObject({
+			url: "http://api.test/v1/households/h1/imports/reminders",
+			method: "GET",
+		});
+	});
+
 	it("lists the member's imports, and undoes one", async () => {
 		const listed = fakeApi(200, {
 			data: [imported],

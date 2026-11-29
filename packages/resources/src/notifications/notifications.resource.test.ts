@@ -4,7 +4,7 @@ import { fakeApi } from "../test/fake-fetch";
 
 const settings = {
 	publicKey: "BPublicKey",
-	preferences: { recurring_pending: true },
+	preferences: { recurring_pending: true, statement_reminder: true },
 };
 
 const device = {

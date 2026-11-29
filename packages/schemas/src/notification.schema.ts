@@ -5,7 +5,10 @@ import { localeSchema } from "./common";
  * What a member can be notified of on their devices, each turned on or off
  * by them: on until they turn it off.
  */
-export const NOTIFICATION_KINDS = ["recurring_pending"] as const;
+export const NOTIFICATION_KINDS = [
+	"recurring_pending",
+	"statement_reminder",
+] as const;
 
 export const notificationKindSchema = z.enum(NOTIFICATION_KINDS);
 

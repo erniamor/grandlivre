@@ -73,6 +73,8 @@
 	"notifications_kinds_hint": "Estas opciones valen para todos tus dispositivos.",
 	"notification_kind_recurring_pending": "Las transacciones recurrentes por confirmar",
 	"notification_kind_recurring_pending_hint": "Cuando un día de una transacción recurrente de una cuenta de la que eres titular espera tu confirmación.",
+	"notification_kind_statement_reminder": "Los extractos por importar",
+	"notification_kind_statement_reminder_hint": "Una vez al mes, a partir del día 5, cuando el extracto del mes pasado de una cuenta de la que eres titular aún no está importado.",
 	"toast_profile_saved": "Tu nombre se ha guardado.",
 	"theme_label": "Tema",
 	"theme_ledger": "Registro",
@@ -968,7 +970,7 @@
 	"help_section_app_title": "La app en tu teléfono",
 	"help_section_app_p1": "Instala Grand Livre desde tu navegador («Añadir a pantalla de inicio», o «Instalar la app» en el menú de la cuenta): se abre como una app. Lo que cambian los demás miembros aparece al instante, sin recargar.",
 	"help_section_app_p2": "Para enseñar la app a alguien sin enseñar tus cifras, activa el modo privado con el ojo de arriba: los importes, los gráficos, los beneficiarios, las notas, las descripciones bancarias y los números de cuenta se difuminan, hasta que lo desactives. Cada dispositivo recuerda el suyo; los formularios no se difuminan.",
-	"help_section_app_p3": "Activa las notificaciones en tu perfil, en cada dispositivo donde las quieras: Grand Livre te avisa entonces cuando una transacción recurrente espera tu confirmación. Nunca muestran un importe ni un beneficiario. En un iPhone o un iPad, solo la aplicación instalada en la pantalla de inicio las recibe.",
+	"help_section_app_p3": "Activa las notificaciones en tu perfil, en cada dispositivo donde las quieras: Grand Livre te avisa entonces cuando una transacción recurrente espera tu confirmación y, una vez al mes a partir del día 5, cuando el extracto del mes pasado de una cuenta de la que eres titular aún no está importado. Nunca muestran un importe ni un beneficiario. En un iPhone o un iPad, solo la aplicación instalada en la pantalla de inicio las recibe.",
 	"faq_visibility_q": "¿Los demás miembros ven todas mis transacciones?",
 	"faq_visibility_a": "Solo si tu cuenta muestra su detalle. Pon su visibilidad en solo el saldo: ven su saldo, sus transacciones quedan para ti. Sus importes siguen contando en los totales del hogar.",
 	"faq_cash_q": "Saqué efectivo: ¿es un gasto?",
@@ -1019,5 +1021,10 @@
 	"help_quick_entry_text": "Escribe una nota, o díctala con el micrófono: Mistral transcribe tu voz y luego la borra (un minuto como máximo), y lees el texto antes de enviarlo. El asistente prepara la transacción; la revisas antes de que se guarde.",
 	"help_receipt_scan_label": "¿Cómo funciona escanear un ticket?",
 	"help_receipt_scan_title": "Escanear un ticket",
-	"help_receipt_scan_text": "Haz una foto de un ticket, o elige una. Antes de enviarla, puedes girarla, recortarla y ocultar lo que no debe salir de tu dispositivo. El asistente prepara el gasto, etiqueta por etiqueta; la foto nunca se guarda."
+	"help_receipt_scan_text": "Haz una foto de un ticket, o elige una. Antes de enviarla, puedes girarla, recortarla y ocultar lo que no debe salir de tu dispositivo. El asistente prepara el gasto, etiqueta por etiqueta; la foto nunca se guarda.",
+	"statement_reminder_title": "Extractos por importar",
+	"statement_reminder_text": "El extracto del mes pasado de estas cuentas aún no está importado.",
+	"statement_reminder_last": "Última importación: {day}",
+	"statement_reminder_import": "Importar",
+	"statement_reminder_import_label": "Importar el extracto de «{name}»"
 }

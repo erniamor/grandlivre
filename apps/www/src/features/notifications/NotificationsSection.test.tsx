@@ -26,7 +26,13 @@ const ENDPOINT = "https://push.example.com/phone";
 
 const settings = (publicKey: string | null, recurringPending = true) => ({
 	status: 200,
-	body: { publicKey, preferences: { recurring_pending: recurringPending } },
+	body: {
+		publicKey,
+		preferences: {
+			recurring_pending: recurringPending,
+			statement_reminder: true,
+		},
+	},
 });
 
 function answer(publicKey: string | null = "BKey") {
