@@ -64,14 +64,22 @@ export function TransactionItem({
 		: [...tagNames, nameOf(transaction.accountId)];
 
 	return (
-		<li className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border bg-card p-4 text-card-foreground">
+		<li
+			className={cn(
+				"flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border bg-card p-4 text-card-foreground",
+				// The whole card opens the transaction, and shows the link's focus
+				linked &&
+					"relative transition-colors hover:bg-muted/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring has-[a:focus-visible]:outline-offset-2",
+			)}
+		>
 			<div className="grid min-w-40 flex-1 gap-0.5">
 				<p className={cn("break-words font-medium", sensitiveClass)}>
 					{linked ? (
 						<Link
 							to="/transactions/$transactionId"
 							params={{ transactionId: transaction.id }}
-							className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+							// Stretched over the card, so a tap anywhere on it follows the link
+							className="underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-lg hover:underline"
 						>
 							{title}
 						</Link>
