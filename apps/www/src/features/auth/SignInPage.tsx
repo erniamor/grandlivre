@@ -18,11 +18,12 @@ export function SignInPage({
 	defaultEmail,
 }: SignInPageProps) {
 	const codeOnly = useIsIosApp();
-	const { step, sendEmail, sendCode, signIn, restart } = useSignIn({
-		redirect,
-		onSignedIn,
-		codeOnly,
-	});
+	const { step, send, sending, sendError, sendCode, signIn, restart } =
+		useSignIn({
+			redirect,
+			onSignedIn,
+			codeOnly,
+		});
 
 	return (
 		<section className="mx-auto grid max-w-md gap-6 px-4 py-12">
@@ -38,10 +39,10 @@ export function SignInPage({
 			</header>
 			{step.kind === "email" && (
 				<EmailForm
-					onSubmit={(email) => sendEmail.mutate(email)}
-					sends={codeOnly ? "code" : "link"}
-					pending={sendEmail.isPending}
-					error={sendEmail.error}
+					onSubmit={send}
+					methods={codeOnly ? ["code"] : ["link", "code"]}
+					pending={sending}
+					error={sendError}
 					defaultEmail={defaultEmail}
 				/>
 			)}

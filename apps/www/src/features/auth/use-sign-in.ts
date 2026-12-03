@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import type { SignInMethod } from "@/features/auth/EmailForm";
 import { getApi } from "@/lib/api";
 
 export type SignInStep =
@@ -19,8 +20,8 @@ interface UseSignInOptions {
 }
 
 /**
- * The sign-in steps: email, then "check your email" (magic link), with a
- * one-time code as a fallback.
+ * The sign-in steps: email, then the method the user chose: "check your
+ * email" (magic link, with a code as a fallback) or the one-time code.
  */
 export function useSignIn({
 	redirect,
@@ -57,8 +58,23 @@ export function useSignIn({
 		setStep({ kind: "email" });
 	}
 
-	/** The first step: the link, or the code when it's the only way. */
-	const sendEmail = codeOnly ? sendCode : sendLink;
+	/** The first step: sends the method chosen, the code when it's the only way. */
+	function send(email: string, method: SignInMethod) {
+		const [chosen, other] =
+			codeOnly || method === "code"
+				? [sendCode, sendLink]
+				: [sendLink, sendCode];
+		other.reset();
+		chosen.mutate(email);
+	}
 
-	return { step, sendEmail, sendCode, signIn, restart };
+	return {
+		step,
+		send,
+		sending: sendLink.isPending || sendCode.isPending,
+		sendError: sendLink.error ?? sendCode.error,
+		sendCode,
+		signIn,
+		restart,
+	};
 }

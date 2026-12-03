@@ -74,6 +74,38 @@ describe("SignInPage", () => {
 		expect(requests).toEqual([]);
 	});
 
+	it("sends a code at once when the user chooses it", async () => {
+		const requests = mockApi(() => ({ status: 200, body: { success: true } }));
+		const { user } = renderSignIn();
+
+		await user.type(screen.getByLabelText("Email"), "Alice@Example.com");
+		await user.click(screen.getByRole("button", { name: "Send me a code" }));
+
+		expect(await screen.findByLabelText("Sign-in code")).toBeVisible();
+		expect(screen.getByText(/Alice@Example\.com/)).toBeVisible();
+		expect(requests).toEqual([
+			{
+				method: "POST",
+				path: "/auth/email-otp/send-verification-otp",
+				body: { email: "alice@example.com", type: "sign-in" },
+			},
+		]);
+	});
+
+	it("sends a link when Enter is pressed in the field", async () => {
+		const requests = mockApi(() => ({ status: 200, body: { status: true } }));
+		const { user } = renderSignIn();
+
+		await user.type(screen.getByLabelText("Email"), "alice@example.com{Enter}");
+
+		expect(
+			await screen.findByRole("heading", { name: "Check your email" }),
+		).toBeVisible();
+		expect(requests.map((request) => request.path)).toEqual([
+			"/auth/sign-in/magic-link",
+		]);
+	});
+
 	it("signs in with a code as a fallback", async () => {
 		const requests = mockApi(({ path, body }) => {
 			if (path === "/auth/sign-in/email-otp") {
@@ -143,6 +175,9 @@ describe("SignInPage", () => {
 		const { user } = renderSignIn();
 
 		expect(screen.getByText(/we'll send you a code to sign in/)).toBeVisible();
+		expect(
+			screen.queryByRole("button", { name: "Send me a link" }),
+		).not.toBeInTheDocument();
 		await user.type(screen.getByLabelText("Email"), "alice@example.com");
 		await user.click(screen.getByRole("button", { name: "Send me a code" }));
 

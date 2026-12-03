@@ -18,7 +18,7 @@
 	"sign_in_link": "Iniciar sesión",
 	"sign_out_button": "Cerrar sesión",
 	"sign_in_title": "Inicia sesión en Grand Livre",
-	"sign_in_intro": "Escribe tu correo: te enviamos un enlace para iniciar sesión, sin contraseña. ¿Es tu primera vez? Tu cuenta se crea por el camino.",
+	"sign_in_intro": "Escribe tu correo y elige: un enlace o un código para iniciar sesión, sin contraseña. ¿Es tu primera vez? Tu cuenta se crea por el camino.",
 	"email_label": "Correo electrónico",
 	"send_link_button": "Enviarme un enlace",
 	"send_code_button": "Enviarme un código",

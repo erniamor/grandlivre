@@ -18,7 +18,7 @@
 	"sign_in_link": "Se connecter",
 	"sign_out_button": "Se déconnecter",
 	"sign_in_title": "Se connecter à Grand Livre",
-	"sign_in_intro": "Saisissez votre e-mail : nous vous envoyons un lien pour vous connecter, sans mot de passe. Première visite ? Votre compte est créé au passage.",
+	"sign_in_intro": "Saisissez votre e-mail, puis choisissez : un lien ou un code pour vous connecter, sans mot de passe. Première visite ? Votre compte est créé au passage.",
 	"email_label": "E-mail",
 	"send_link_button": "Recevoir un lien",
 	"send_code_button": "Recevoir un code",
