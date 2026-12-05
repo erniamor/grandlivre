@@ -24,6 +24,8 @@ interface StatementLineItemProps {
 	matchAccountName: string | null;
 	currency: string;
 	transferAccounts: Account[];
+	/** Money came in and other members' accounts are left out of `transferAccounts`. */
+	othersHidden: boolean;
 	/** The household's tags (`buildTagTree()`), built once for every line. */
 	tagTree: TagNode[];
 	missing?: string;
@@ -45,6 +47,7 @@ export function StatementLineItem({
 	matchAccountName,
 	currency,
 	transferAccounts,
+	othersHidden,
 	tagTree,
 	missing,
 	onChange,
@@ -106,6 +109,7 @@ export function StatementLineItem({
 						pairName={pairName}
 						matchAccountName={matchAccountName}
 						transferAccounts={transferAccounts}
+						othersHidden={othersHidden}
 						tagTree={tagTree}
 						missing={missing}
 						onChange={onChange}

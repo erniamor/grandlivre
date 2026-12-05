@@ -754,6 +754,7 @@
 	"import_transfer_from_label": "Transfer from",
 	"import_transfer_choose": "Choose the other account",
 	"import_transfer_missing": "Choose the other account of this transfer.",
+	"import_transfer_others_hidden": "Only your accounts are listed. Money from another member's account: skip this line, it will join their transfer once they import their statement.",
 	"import_nothing": "Choose where at least one account of the file goes.",
 	"import_problems": "Some choices are missing: see the fields marked above.",
 	"import_other_file": "Choose another file",

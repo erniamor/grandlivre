@@ -754,6 +754,7 @@
 	"import_transfer_from_label": "Virement depuis",
 	"import_transfer_choose": "Choisir l'autre compte",
 	"import_transfer_missing": "Choisissez l'autre compte de ce virement.",
+	"import_transfer_others_hidden": "Seuls vos comptes sont proposés. De l'argent venu du compte d'un autre membre : n'importez pas cette ligne, elle rejoindra son virement quand il importera son relevé.",
 	"import_nothing": "Choisissez où va au moins un compte du fichier.",
 	"import_problems": "Il manque des choix : voyez les champs signalés plus haut.",
 	"import_other_file": "Choisir un autre fichier",

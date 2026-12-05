@@ -1,6 +1,7 @@
 import type { Account, StatementPreviewAccount } from "@repo/schemas";
 import { useState } from "react";
 import {
+	hidesOthersAccounts,
 	type ImportDraft,
 	type LineChoice,
 	lineStatus,
@@ -79,6 +80,7 @@ export function StatementLineList({
 				}
 				currency={currency}
 				transferAccounts={transferAccounts(accounts, line, destination)}
+				othersHidden={hidesOthersAccounts(accounts, line, destination)}
 				tagTree={tagTree}
 				missing={
 					missing.has(line.externalId) ? m.import_transfer_missing() : undefined

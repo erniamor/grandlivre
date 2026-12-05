@@ -754,6 +754,7 @@
 	"import_transfer_from_label": "Transferencia desde",
 	"import_transfer_choose": "Elegir la otra cuenta",
 	"import_transfer_missing": "Elige la otra cuenta de esta transferencia.",
+	"import_transfer_others_hidden": "Solo se muestran tus cuentas. Dinero que viene de la cuenta de otro miembro: no importes esta línea, se unirá a su transferencia cuando importe su extracto.",
 	"import_nothing": "Elige adónde va al menos una cuenta del archivo.",
 	"import_problems": "Faltan elecciones: mira los campos señalados más arriba.",
 	"import_other_file": "Elegir otro archivo",

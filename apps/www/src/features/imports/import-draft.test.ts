@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
 	buildPlan,
 	countChoices,
+	hidesOthersAccounts,
 	type ImportDraft,
 	initialChoice,
 	initialDraft,
@@ -370,5 +371,37 @@ describe("transferAccounts", () => {
 				(each) => each.id,
 			),
 		).toEqual([EVERYDAY]);
+	});
+});
+
+describe("hidesOthersAccounts", () => {
+	const account = (id: string, fields: Partial<Account>) =>
+		({ id, isHolder: true, archived: false, ...fields }) as Account;
+	const destination = { kind: "account" as const, accountId: EVERYDAY };
+
+	it("tells when money came in and another member's open account is left out", () => {
+		const accounts = [
+			account(EVERYDAY, {}),
+			account(SAVINGS, { isHolder: false }),
+		];
+
+		expect(
+			hidesOthersAccounts(accounts, line({ amount: 5_00 }), destination),
+		).toBe(true);
+		expect(
+			hidesOthersAccounts(accounts, line({ amount: -5_00 }), destination),
+		).toBe(false);
+	});
+
+	it("ignores the line's own account and the archived ones", () => {
+		const accounts = [
+			account(EVERYDAY, { isHolder: false }),
+			account(SAVINGS, { isHolder: false, archived: true }),
+			account(WALLET, {}),
+		];
+
+		expect(
+			hidesOthersAccounts(accounts, line({ amount: 5_00 }), destination),
+		).toBe(false);
 	});
 });

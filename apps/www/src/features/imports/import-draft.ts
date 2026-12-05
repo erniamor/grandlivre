@@ -461,6 +461,25 @@ export function transferAccounts(
 	);
 }
 
+/**
+ * Whether money came in from an account the member doesn't hold: open,
+ * not the line's own, left out of `transferAccounts()`. Its holder records
+ * that transfer, which the line then joins.
+ */
+export function hidesOthersAccounts(
+	accounts: Account[],
+	line: StatementPreviewLine,
+	destination: Destination | undefined,
+): boolean {
+	const own = destination?.kind === "account" ? destination.accountId : null;
+	return (
+		line.amount > 0 &&
+		accounts.some(
+			(account) => !account.archived && account.id !== own && !account.isHolder,
+		)
+	);
+}
+
 /** The accounts a file's account can go to: those the member holds, still open. */
 export function destinationAccounts(accounts: Account[]): Account[] {
 	return accounts.filter((account) => account.isHolder && !account.archived);

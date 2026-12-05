@@ -25,6 +25,8 @@ interface LineChoiceFieldProps {
 	/** The account the transaction it matches is on. */
 	matchAccountName: string | null;
 	transferAccounts: Account[];
+	/** Money came in and other members' accounts are left out of `transferAccounts`. */
+	othersHidden: boolean;
 	/** The household's tags (`buildTagTree()`), built once for every line. */
 	tagTree: TagNode[];
 	/** Says a transfer's account is missing. */
@@ -40,6 +42,7 @@ export function LineChoiceField({
 	pairName,
 	matchAccountName,
 	transferAccounts,
+	othersHidden,
 	tagTree,
 	missing,
 	onChange,
@@ -115,6 +118,11 @@ export function LineChoiceField({
 						tone="default"
 					/>
 					<FormAlert message={missing} />
+					{othersHidden && (
+						<p className="text-muted-foreground text-xs">
+							{m.import_transfer_others_hidden()}
+						</p>
+					)}
 				</div>
 			)}
 		</div>
