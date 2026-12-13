@@ -1,6 +1,6 @@
 # Deployment
 
-How to deploy Grand Livre to [Railway](https://railway.com) (Hobby plan), from the `main` branch of its GitHub repository. Why Railway, and the alternatives: [hosting.md](hosting.md).
+How to deploy Grand Livre to [Railway](https://railway.com) (Pro plan, since 2026-12; Hobby before), from the `main` branch of its GitHub repository. Why Railway, and the alternatives: [hosting.md](hosting.md).
 
 | Railway service | Content | Public URL |
 | --- | --- | --- |
@@ -84,48 +84,13 @@ Variables:
 ### `Postgres`
 
 - Added from Railway's PostgreSQL template, in the same project and region.
-- **Backups:** Railway's own backups (the Backups tab) need its Pro plan. On the Hobby plan, the `backup` service below sends a nightly encrypted dump to Cloudflare R2, outside Railway.
-
-### `backup`
-
-A cron service: Railway starts it once a night, it dumps the database over the private network, encrypts the dump with `age` for the owner of the restore key, sends it to a private R2 bucket and stops. The image and its script are in [`infra/backup/`](../infra/backup/).
-
-| Setting | Value |
-| --- | --- |
-| Source | GitHub repository, branch `main`, Root Directory `/infra/backup` |
-| Builder | Dockerfile (`infra/backup/Dockerfile`) |
-| Cron schedule | `0 8 * * *` (8:00 UTC: 3:00 in Montréal in winter, 4:00 in summer) |
-| Watch paths | `/infra/backup/**` |
-| Region / replicas | US East, 1 |
-| Restart policy | Never: a failed backup shows in the logs, the next night runs anyway |
-
-Variables:
-
-| Variable | Value |
-| --- | --- |
-| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
-| `AGE_RECIPIENT` | The public key of the restore key (`age1…`). Its private key stays with the owner, in a password manager: never on Railway nor in the repository. Without it, the backups can't be read |
-| `S3_ENDPOINT` | `https://<account id>.r2.cloudflarestorage.com` |
-| `S3_BUCKET` | `grandlivre-backups`: a bucket of its own, since an R2 token can only be limited to whole buckets |
-| `S3_PREFIX` | Not set: `grandlivre` |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | An R2 API token, "Object Read & Write", limited to `grandlivre-backups` |
-
-In R2, a lifecycle rule on the bucket deletes the backups older than 30 days.
+- **Backups:** Railway's own backups, in the Backups tab of the `Postgres` service (Pro plan): snapshots of its volume, on the schedule chosen there. They stay at Railway: there is no copy outside it.
 
 ### Restoring a backup
 
-1. Download the backup from the R2 bucket (`grandlivre/grandlivre-<date>.dump.age`).
-2. Decrypt it with the restore key, and restore it into an **empty** database, here the local one of `docker-compose.yml` (the image has the right `pg_dump`, `pg_restore` and `age`):
-   ```sh
-   docker build -t grandlivre-backup infra/backup
-   docker exec grandlivre-postgres-1 psql -U grandlivre -c "CREATE DATABASE grandlivre_restore"
-   docker run --rm --add-host host.docker.internal:host-gateway -v "$PWD":/work --entrypoint sh grandlivre-backup -c \
-     "age --decrypt --identity /work/restore.key /work/grandlivre-<date>.dump.age | pg_restore --no-owner --no-privileges --dbname=postgres://grandlivre:grandlivre@host.docker.internal:5434/grandlivre_restore"
-   ```
-   `restore.key` is the private key, written to a file for the time of the restore, then deleted.
-3. To put it back in production: empty the production database as in "Resetting the database", without redeploying, then restore into it with the same command over a connection to it (`railway connect Postgres`, or from the `api` service with `railway ssh`); then redeploy `api`, whose pre-deploy command applies the migrations newer than the backup.
+In the Backups tab of `Postgres`, choose the backup and restore it: Railway puts it back into the service's volume and redeploys the database. Then redeploy `api`, whose pre-deploy command applies the migrations newer than the backup.
 
-The restore was tried on 2026-11-18 with the first production backup: downloaded from R2, decrypted and restored into an empty local database, it gave the same rows as production, table by table.
+Until 2026-12, a `backup` cron service sent a nightly encrypted `pg_dump` to a Cloudflare R2 bucket, kept 30 days, since Railway's backups need its Pro plan; it was removed once the plan changed (its image and script are in the Git history, under `infra/backup/`).
 
 ## Domains
 
@@ -147,7 +112,7 @@ The emails are sent from `mail.romain.re`, a domain already verified in Resend f
 ## First deployment
 
 1. Merge `dev` into `stage`, then `stage` into `main`, after `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
-2. Create the Railway project (Hobby plan, US East) and connect the GitHub repository.
+2. Create the Railway project (Pro plan, US East) and connect the GitHub repository.
 3. Add PostgreSQL and enable its backups, then the `api` and `www` services with the settings above.
 4. Deploy `api` first (the pre-deploy command creates the tables), then `www`.
 5. Add the domains and Railway's DNS records, and wait for the certificates.
@@ -188,4 +153,4 @@ Everyone is signed out, and every household, account and transaction is gone. Th
 - **Migrations:** generated and committed as in development (`pnpm --filter api db:generate`); the pre-deploy command applies them. Keep them backward compatible with the running version (add a column before using it, remove it in a later deployment), since the old version serves requests until the new one is up.
 - **Rolling back:** redeploy a previous deployment from the service's Deployments tab. Migrations aren't rolled back: a migration that must be undone needs a new migration.
 - **Logs:** each service's Logs tab. Failed emails are logged with Resend's reason, never with their content; the Claude and Mistral APIs' failures without the member's note, photo or recording.
-- **Cost:** about USD 5 a month on the Hobby plan (usage included up to USD 5); check the usage page during the first month, and the spending of the Claude and Mistral keys.
+- **Cost:** about USD 20 a month on the Pro plan (usage included up to USD 20); check the usage page during the first month, and the spending of the Claude and Mistral keys.
