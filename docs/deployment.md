@@ -111,7 +111,7 @@ The emails are sent from `mail.romain.re`, a domain already verified in Resend f
 
 ## First deployment
 
-1. Merge `dev` into `stage`, then `stage` into `main`, after `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
+1. Merge `dev` into `main`, after `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
 2. Create the Railway project (Pro plan, US East) and connect the GitHub repository.
 3. Add PostgreSQL and enable its backups, then the `api` and `www` services with the settings above.
 4. Deploy `api` first (the pre-deploy command creates the tables), then `www`.

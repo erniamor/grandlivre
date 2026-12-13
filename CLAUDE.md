@@ -141,13 +141,12 @@ Shared shadcn components live in `packages/ui`, not in each app.
 ## Git
 
 - Long-lived branches:
-  - `main`: production. Only receives merges from `stage` (or urgent fixes); every commit is deployable.
-  - `stage`: pre-production. Receives merges from `dev` for client validation and final testing in an environment identical to production.
+  - `main`: production. Only receives `dev` (or urgent fixes); every commit is deployable. No pre-production branch: this project doesn't need one.
   - `dev`: integration. Working branches are merged here first; deployed to the development environment.
-- Working branches: `feature/<topic>` and `fix/<topic>`, created from `dev` and merged back into `dev`. An urgent production fix branches from `main`, then is merged into `main`, `stage` and `dev`.
-- Changes flow `dev` → `stage` → `main`, never the other way except for urgent fixes.
+- Working branches: `feature/<topic>` and `fix/<topic>`, created from `dev` and merged back into `dev`. An urgent production fix branches from `main`, then is merged into `main` and `dev`.
+- Changes flow `dev` → `main`, never the other way except for urgent fixes.
 - Commits: Conventional Commits (`feat:`, `fix:`, `refactor:` ...), short and in the imperative; specify the scope with the app or package (e.g. `feat(api): ...`).
-- Never push directly to `main` or `stage`; never commit `.env` or secrets.
+- Never commit directly on `main`: it only takes `dev`, once the user asks; never commit `.env` or secrets.
 - No commit or push unless I ask for it.
 - At the end of each task, suggest the matching commit message (following the convention above), without committing.
 

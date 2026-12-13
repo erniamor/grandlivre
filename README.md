@@ -92,6 +92,6 @@ Run the typecheck, Biome and the tests of what you changed before considering a 
 
 ## Git
 
-- `main` (production) ← `stage` (pre-production) ← `dev` (integration).
+- `main` (production) ← `dev` (integration).
 - Work on `feature/<topic>` or `fix/<topic>` branches created from `dev`.
 - Commits follow Conventional Commits with the app or package as scope: `feat(api): ...`, `fix(schemas): ...`.
