@@ -84,7 +84,7 @@ Variables:
 ### `Postgres`
 
 - Added from Railway's PostgreSQL template, in the same project and region.
-- **Backups:** Railway's own backups, in the Backups tab of the `Postgres` service (Pro plan): snapshots of its volume, on the schedule chosen there. They stay at Railway: there is no copy outside it.
+- **Backups:** Railway's own backups, in the Backups tab of the `Postgres` service (Pro plan): snapshots of its volume, daily (kept 6 days) and weekly (kept 27 days). They stay at Railway: there is no copy outside it.
 
 ### Restoring a backup
 
